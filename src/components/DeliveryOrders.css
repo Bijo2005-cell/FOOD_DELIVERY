@@ -1,0 +1,309 @@
+/* src/styles/DeliveryOrders.css */
+
+/* Reusing base styles from Dashboard.css but adding specifics */
+
+.delivery-orders-container {
+    padding: 20px 0;
+}
+
+.delivery-orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.delivery-card {
+    background: var(--card-background, #ffffff);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s;
+    border-left: 5px solid var(--primary-color, #ff6600);
+}
+
+.delivery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.delivery-card h3 {
+    margin-top: 0;
+    color: var(--secondary-color, #333);
+    font-size: 1.3rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.delivery-card p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.delivery-card strong {
+    font-weight: 600;
+    color: #333;
+}
+
+.total-amount {
+    font-size: 1.1rem;
+    color: var(--primary-color, #ff6600);
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Action Button Specifics */
+.btn-accept,
+.btn-delivery-action {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    font-weight: bold;
+    background-color: var(--primary-color, #ff6600);
+    color: white;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.btn-accept:hover,
+.btn-delivery-action:hover {
+    background-color: #e65c00;
+}
+
+/* --- Order Details View --- */
+
+.order-detail-view {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Main content and sidebar */
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.detail-main-content {
+    background: var(--card-background, #ffffff);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.detail-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.action-panel, .map-placeholder {
+    background: #f7f7f7;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.map-placeholder {
+    height: 300px; /* Placeholder for a map component */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e0e0e0;
+    color: #666;
+    font-style: italic;
+}
+
+.order-items-list {
+    margin-top: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+.order-items-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed #ddd;
+}
+
+.order-items-list li:last-child {
+    border-bottom: none;
+}
+
+.item-quantity {
+    font-weight: bold;
+    color: var(--primary-color, #ff6600);
+    margin-right: 15px;
+}
+
+.btn-delivered {
+    background-color: #4caf50; /* Green for success */
+}
+
+/* src/styles/DeliveryOrders.css */
+
+/* Reusing base styles from Dashboard.css but adding specifics */
+
+.delivery-orders-container {
+    padding: 20px 0;
+}
+
+/* --- Tab Navigation Styling (Added for professional look) --- */
+.delivery-tabs {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+}
+
+.tab-button {
+    padding: 15px 25px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+}
+
+.tab-button:hover {
+    color: var(--secondary-color, #333);
+}
+
+.tab-button.active {
+    color: var(--primary-color, #ff6600);
+    border-bottom: 3px solid var(--primary-color, #ff6600);
+    font-weight: 600;
+}
+
+/* --- Grid and Card Styles --- */
+
+.delivery-orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.delivery-card {
+    background: var(--card-background, #ffffff);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s;
+    border-left: 5px solid var(--primary-color, #ff6600);
+}
+
+.delivery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.delivery-card h3 {
+    margin-top: 0;
+    color: var(--secondary-color, #333);
+    font-size: 1.3rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.delivery-card p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.delivery-card strong {
+    font-weight: 600;
+    color: #333;
+}
+
+.total-amount {
+    font-size: 1.1rem;
+    color: var(--primary-color, #ff6600);
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Action Button Specifics */
+.btn-accept,
+.btn-delivery-action {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    font-weight: bold;
+    background-color: var(--primary-color, #ff6600);
+    color: white;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.btn-accept:hover,
+.btn-delivery-action:hover {
+    background-color: #e65c00;
+}
+
+/* --- Order Details View --- */
+
+.order-detail-view {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Main content and sidebar */
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.detail-main-content {
+    background: var(--card-background, #ffffff);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.detail-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.action-panel, .map-placeholder {
+    background: #f7f7f7;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.map-placeholder {
+    height: 300px; /* Placeholder for a map component */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e0e0e0;
+    color: #666;
+    font-style: italic;
+}
+
+.order-items-list {
+    margin-top: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+.order-items-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed #ddd;
+}
+
+.order-items-list li:last-child {
+    border-bottom: none;
+}
+
+.item-quantity {
+    font-weight: bold;
+    color: var(--primary-color, #ff6600);
+    margin-right: 15px;
+}
+
+.btn-delivered {
+    background-color: #4caf50; /* Green for success */
+}

@@ -1,0 +1,133 @@
+/* src/styles/AdminPortal.css */
+
+/* --- Layout and Colors --- */
+.admin-dashboard {
+    min-height: 100vh;
+    background: #FFFFFF;
+  }
+  
+  .portal-header-admin {
+    background: #FFFFFF; /* White Header */
+    color: #1A1A1A;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-bottom: 2px solid #FFD54F;
+  }
+  
+  .portal-title-admin {
+    margin: 0;
+    font-size: 28px;
+    color: #1A1A1A;
+  }
+  
+  .portal-content-admin {
+    padding: 40px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  
+  /* --- Animations --- */
+  @keyframes slideInDown {
+      0% { transform: translateY(-20px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+  }
+  
+  @keyframes fadeInDelay {
+      0% { opacity: 0; }
+      50% { opacity: 0; }
+      100% { opacity: 1; }
+  }
+  
+  /* --- Tab Navigation --- */
+  .admin-tabs {
+      display: flex;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #ddd;
+      animation: slideInDown 0.5s ease-out;
+  }
+  
+  .tab-button {
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: #1A1A1A;
+      transition: all 0.3s ease;
+      font-weight: 600;
+  }
+  
+  .tab-button.active {
+      color: #FFD54F;
+      border-bottom-color: #FFD54F;
+  }
+
+  /* --- Section Styling --- */
+  .admin-section {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      animation: fadeInDelay 1s ease-out forwards;
+  }
+  
+  .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      font-size: 0.95rem;
+  }
+  
+  .data-table th, .data-table td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+  }
+  
+  .data-table th {
+      background-color: #FFD54F;
+      color: #1A1A1A;
+      font-weight: 700;
+  }
+  
+  /* --- Status and Action Styling --- */
+  .status-pending {
+      color: #FFD54F;
+      font-weight: bold;
+  }
+  .status-approved {
+      color: #1A1A1A;
+      font-weight: bold;
+  }
+  .status-rejected {
+      color: #1A1A1A;
+      font-weight: bold;
+  }
+  
+  .btn-admin-action {
+      padding: 8px 15px;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      margin-right: 8px;
+      transition: background-color 0.2s;
+  }
+  
+  .btn-approve {
+      background-color: #FFD54F;
+      color: #1A1A1A;
+  }
+  .btn-approve:hover {
+      background-color: #FFC107;
+  }
+  
+  .btn-reject {
+      background-color: #1A1A1A;
+      color: #FFD54F;
+  }
+  .btn-reject:hover {
+      background-color: #d32f2f;
+  }

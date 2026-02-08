@@ -1,0 +1,118 @@
+/* src/App.css */
+
+/* Global Variables & Reset */
+:root {
+  --primary-color: #FFD54F; /* Softer Buttery Yellow */
+  --secondary-color: #1A1A1A; /* Almost Black */
+  --background-color: #FFFFFF; /* Pure White */
+  --card-background: #FFFFFF;
+  --font-stack: 'Arial', sans-serif; 
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-stack);
+  background-color: var(--background-color);
+  color: var(--secondary-color);
+  overflow-x: hidden; /* Prevent horizontal scroll due to animations */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Main Layout */
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.main-content-wrapper {
+  /* Set up the grid for the Hero and Thumbnail sections */
+  display: grid;
+  grid-template-rows: 1fr auto; /* Hero takes remaining space, Thumbnail is auto height */
+  height: calc(100vh - 80px); /* Full viewport height minus header height */
+  overflow: hidden; /* Important for containing elements */
+}
+
+/* --- Global Keyframe Animations (App.css) --- */
+
+/* 1. Header Fade In */
+@keyframes fadeInDown {
+  0% {
+      opacity: 0;
+      transform: translateY(-20px);
+  }
+  100% {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+/* 2. Hero Text Slide In */
+@keyframes slideInLeft {
+  0% {
+      opacity: 0;
+      transform: translateX(-100px);
+  }
+  100% {
+      opacity: 1;
+      transform: translateX(0);
+  }
+}
+
+/* 3. Hero Image Zoom In (with bounce) */
+@keyframes zoomIn {
+  0% {
+      opacity: 0;
+      transform: scale(0.5);
+  }
+  70% {
+      opacity: 1;
+      transform: scale(1.05);
+  }
+  100% {
+      transform: scale(1) rotate(-5deg); /* Final resting state */
+  }
+}
+
+/* 4. Thumbnail Menu Slide Up */
+@keyframes slideInUp {
+  0% {
+      opacity: 0;
+      transform: translateY(50px);
+  }
+  100% {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+/* 5. Floating Card Movement (HeroSection.css) */
+@keyframes float {
+  0% {
+      transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+  50% {
+      transform: translateY(-5px) translateX(5px) rotate(0.5deg);
+  }
+  100% {
+      transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+}

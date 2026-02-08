@@ -1,0 +1,248 @@
+/* src/styles/CustomerPages.css */
+
+/* --- Page Layout --- */
+.browser-container {
+    padding: 40px 0;
+    display: grid;
+    grid-template-columns: 3fr 1fr; /* Main content + Sidebar */
+    gap: 40px;
+}
+
+/* --- Animations --- */
+@keyframes slideInRight {
+    0% { transform: translateX(50px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInBottom {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Card entrance (used with inline stagger delays) */
+@keyframes cardPop {
+    0% { transform: translateY(18px) scale(0.98); opacity: 0; }
+    60% { transform: translateY(-6px) scale(1.01); opacity: 0.98; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Add-to-cart micro animation */
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+/* subtle flying dot (optional) */
+@keyframes flyToCart {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 1 }
+    100% { transform: translateY(-120px) translateX(40px) scale(0.2); opacity: 0 }
+}
+
+/* --- Restaurant Browser --- */
+.restaurant-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    animation: slideInBottom 0.5s ease-out;
+}
+
+.restaurant-card-item {
+    background: var(--card-background);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.restaurant-card-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    color: #1A1A1A;
+    margin-bottom: 5px;
+}
+
+.card-cuisine {
+    color: #1A1A1A;
+    font-weight: 500;
+}
+
+.card-status {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-top: 10px;
+    display: inline-block;
+}
+
+.status-open {
+    background: #FFD54F;
+    color: #1A1A1A;
+}
+
+.status-closed {
+    background: #E0E0E0;
+    color: #1A1A1A;
+}
+
+/* --- Menu Details Page --- */
+.menu-header {
+    background-color: #f5f5f5;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.menu-header h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    animation: fadeInDown 0.5s ease-out;
+}
+
+.menu-item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.menu-item-card-inner {
+    padding: 16px;
+    border: 1px solid rgba(16,24,40,0.06);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    transition: transform 0.28s cubic-bezier(.2,.9,.2,1), box-shadow 0.28s;
+    box-shadow: 0 6px 18px rgba(15,23,42,0.04);
+    animation: cardPop 420ms ease-out both;
+}
+
+.card-animate { will-change: transform, opacity; }
+
+.menu-item-media { width:100px; height:100px; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:10px; }
+.menu-item-image { width:110px; height:110px; object-fit:cover; transform-origin:center; transition: transform .4s ease; }
+
+.menu-item-card-inner:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(15,23,42,0.08); }
+
+.item-info { padding-right: 8px; }
+.item-desc { color: #6b7280; font-size: 0.95rem; margin-top:6px; }
+
+.menu-item-actions { display:flex; align-items:center; gap:12px; }
+.item-price { font-weight:700; color: #ff8c42; min-width:80px; text-align:right; }
+
+.menu-item-card-inner:hover {
+    box-shadow: 0 0 15px rgba(255, 102, 0, 0.1);
+}
+
+.item-info h4 {
+    margin: 0;
+}
+
+.item-info p {
+    font-size: 0.9rem;
+    color: #999;
+}
+
+.item-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.btn-add-to-cart {
+    background-color: #111827;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight:700;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(17,24,39,0.12);
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.btn-add-to-cart:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(17,24,39,0.14); }
+.btn-add-to-cart:active { transform: translateY(0); }
+.btn-add-to-cart.adding { animation: pop 420ms ease forwards; background-color: #0f1724; }
+
+/* smaller disabled state */
+.btn-add-to-cart:disabled { opacity: 0.5; cursor: not-allowed; transform:none; box-shadow:none; }
+
+/* --- Cart Sidebar --- */
+.cart-sidebar {
+    position: sticky;
+    top: 60px; /* Below the header */
+    height: fit-content;
+    background: var(--card-background);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    animation: slideInRight 0.5s ease-out;
+}
+
+.cart-sidebar h3 {
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dotted #eee;
+}
+
+.cart-item-info {
+    flex-grow: 1;
+}
+
+.cart-item-name {
+    font-weight: 600;
+}
+
+.cart-item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 10px;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.btn-checkout {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #4caf50;
+    color: white;
+    font-size: 1.1rem;
+}
+
+.btn-clear-cart {
+    background-color: #f44336;
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
